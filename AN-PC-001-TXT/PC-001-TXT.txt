@@ -1,0 +1,942 @@
+<section class="an-profile" aria-label="Art Nouveau Ghost creator profile">
+  <!-- =====================================================
+       IMAGE PLACEHOLDERS
+       Replace the values below with your own Janitor/Saucepan
+       library IDs or direct image URLs.
+
+       Banner: 1576 × 709 px
+       Divider: 756.87 × 234.37 px
+       Card frame: 315 × 372.78 px
+       Native character image under frame: 272.19 × 322.11 px
+       Side borders: 96 × 2700 px
+       ===================================================== -->
+
+  <div class="an-profile__banner">
+    <img
+      class="an-profile__banner-image"
+      src="PASTE_UPPER_BANNER_IMAGE_URL_HERE"
+      alt="Art Nouveau illustration of Ghost"
+    >
+  </div>
+
+  <h1 class="an-profile__username">@USERNAME</h1>
+
+  <nav class="an-profile__links" aria-label="Custom profile links">
+    <a href="PASTE_LINK_1_URL_HERE" target="_blank" rel="noopener noreferrer nofollow">LINK</a>
+    <a href="PASTE_LINK_2_URL_HERE" target="_blank" rel="noopener noreferrer nofollow">LINK</a>
+    <a href="PASTE_LINK_3_URL_HERE" target="_blank" rel="noopener noreferrer nofollow">LINK</a>
+  </nav>
+
+  <!-- Janitor's native Options / Follow / Share controls are moved here by CSS. -->
+
+  <div class="an-profile__divider" aria-hidden="true">
+    <img src="PASTE_DIVIDER_IMAGE_URL_HERE" alt="">
+  </div>
+
+  <section class="an-profile__about" aria-labelledby="an-about-title">
+    <h2 id="an-about-title">ABOUT ME:</h2>
+    <p>
+      Replace this text with your profile description. Keep the first paragraph
+      concise so the intro remains balanced beside the username and buttons.
+    </p>
+    <p>
+      A second paragraph works well for roleplay preferences, posting schedule,
+      content warnings, or anything else visitors should know.
+    </p>
+  </section>
+</section>
+
+<style>
+/* =========================================================
+   FONT SETUP
+   Bebas Neue and Cormorant Garamond load from Google Fonts.
+   Legrand is not hosted here: replace the URL below with your
+   own hosted WOFF2/WOFF file, or remove @font-face if Janitor
+   already recognizes the font on your device.
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap");
+
+@font-face {
+  font-family: "Legrand";
+  src: url("PASTE_LEGRAND_FONT_FILE_URL_HERE") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* =========================================================
+   QUICK CUSTOMIZATION
+   Replace the four image placeholders below.
+   You may use the same side-border image on both sides.
+   ========================================================= */
+
+:root {
+  --an-card-frame-image: url("PASTE_CHARACTER_FRAME_IMAGE_URL_HERE");
+  --an-border-left-image: url("PASTE_LEFT_BORDER_IMAGE_URL_HERE");
+  --an-border-right-image: url("PASTE_RIGHT_BORDER_IMAGE_URL_HERE");
+
+  --an-paper: #fff9df;
+  --an-paper-deep: #f6efcf;
+  --an-sage: #8fa184;
+  --an-sage-dark: #566b52;
+  --an-sage-soft: #aab49b;
+  --an-olive: #aaa56f;
+  --an-butter: #f2d66f;
+  --an-gold: #dfc77f;
+  --an-red: #b32f3d;
+  --an-ink: #384234;
+  --an-line: #4e5d48;
+
+  --an-display: "Legrand", "Cormorant Garamond", Georgia, serif;
+  --an-subtitle: "Bebas Neue", "Arial Narrow", sans-serif;
+  --an-body: "Cormorant Garamond", Georgia, serif;
+
+  --an-content-width: 1120px;
+  --an-side-border-width: 96px;
+}
+
+/* =========================================================
+   RESET INSIDE THE CUSTOM PROFILE
+   ========================================================= */
+
+.an-profile,
+.an-profile * {
+  box-sizing: border-box;
+}
+
+.an-profile {
+  display: contents;
+}
+
+.an-profile a {
+  text-decoration: none !important;
+}
+
+/* =========================================================
+   JANITOR PAGE SHELL + OUTER ART NOUVEAU BORDERS
+   ========================================================= */
+
+html,
+body,
+main,
+.profile-page-container {
+  background: var(--an-paper) !important;
+}
+
+main,
+.profile-page-container {
+  padding: 0 !important;
+}
+
+.profile-page-container {
+  position: relative !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 100% !important;
+  overflow-x: hidden !important;
+  color: var(--an-ink) !important;
+  font-family: var(--an-body) !important;
+}
+
+.profile-page-container::before,
+.profile-page-container::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 0;
+  width: var(--an-side-border-width);
+  min-height: 2700px;
+  pointer-events: none;
+  background-repeat: repeat-y;
+  background-position: top center;
+  background-size: 96px 2700px;
+}
+
+.profile-page-container::before {
+  left: 0;
+  background-image: var(--an-border-left-image);
+}
+
+.profile-page-container::after {
+  right: 0;
+  background-image: var(--an-border-right-image);
+}
+
+.pp-page-background,
+.profile-page-background,
+.profile-background-box-1,
+.profile-background-box-2,
+.profile-background-box-3 {
+  display: none !important;
+}
+
+.profile-page-flex {
+  position: relative !important;
+  z-index: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: min(
+    calc(100% - (var(--an-side-border-width) * 2)),
+    calc(var(--an-content-width) + 72px)
+  ) !important;
+  max-width: calc(var(--an-content-width) + 72px) !important;
+  margin: 0 auto !important;
+  padding: 28px 36px 42px !important;
+  gap: 26px !important;
+  background: color-mix(in srgb, var(--an-paper) 96%, white 4%) !important;
+}
+
+.pp-uc-background,
+.pp-uc-background > div,
+.profile-info-wrapper-box,
+.profile-info-stack,
+.profile-page-container-flex-box,
+.profile-tabs-chakra-tabs,
+.profile-tabs-panels,
+.profile-tab-panel,
+.characters-list-container-flex {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.profile-info-stack {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.12fr) minmax(320px, 0.88fr) !important;
+  grid-template-areas:
+    "banner banner"
+    "username about"
+    "links about"
+    "native about"
+    "divider about" !important;
+  column-gap: 28px !important;
+  row-gap: 14px !important;
+  align-items: start !important;
+}
+
+.pp-uc-about-me,
+.profile-about-me,
+.an-profile {
+  display: contents !important;
+}
+
+.profile-info-hstack {
+  display: none !important;
+}
+
+/* Keep the profile-edit/customization control accessible to the owner. */
+.profile-info-stack > :first-child {
+  position: absolute !important;
+  top: 12px !important;
+  right: 12px !important;
+  z-index: 80 !important;
+}
+
+.profile-info-stack > :first-child button {
+  color: var(--an-paper) !important;
+  background: rgba(56, 66, 52, 0.82) !important;
+  border: 1px solid rgba(255, 249, 223, 0.56) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+}
+
+/* =========================================================
+   CUSTOM INTRO
+   ========================================================= */
+
+.an-profile__banner {
+  grid-area: banner;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1576 / 709;
+  overflow: hidden;
+  background: var(--an-sage);
+  border: 2px solid var(--an-line);
+  border-radius: 5px;
+}
+
+.an-profile__banner-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.an-profile__username {
+  grid-area: username;
+  align-self: end;
+  margin: 6px 0 0;
+  color: var(--an-red);
+  font-family: var(--an-display);
+  font-size: clamp(54px, 6vw, 88px);
+  font-weight: 400;
+  line-height: 0.86;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+.an-profile__links {
+  grid-area: links;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.an-profile__links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 14px;
+  color: var(--an-line) !important;
+  background: var(--an-butter);
+  border: 2px solid color-mix(in srgb, var(--an-olive) 78%, var(--an-line) 22%);
+  border-radius: 15px;
+  box-shadow: none;
+  font-family: var(--an-body);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.05em;
+}
+
+.an-profile__links a:hover,
+.an-profile__links a:focus-visible {
+  color: var(--an-paper) !important;
+  background: var(--an-sage-dark);
+  border-color: var(--an-sage-dark);
+}
+
+.an-profile__links a:focus-visible,
+.profile-info-stack > div:last-child .Btn:focus-visible,
+.profile-info-stack > div:last-child .pp-uc-follow-button:focus-visible,
+.profile-info-stack > div:last-child .pp-uc-options-menu:focus-visible {
+  outline: 3px solid var(--an-red) !important;
+  outline-offset: 3px !important;
+}
+
+.an-profile__divider {
+  grid-area: divider;
+  width: 100%;
+  min-height: 118px;
+  overflow: hidden;
+}
+
+.an-profile__divider img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 756.87 / 234.37;
+  object-fit: contain;
+  object-position: center;
+}
+
+.an-profile__about {
+  grid-area: about;
+  min-height: 100%;
+  padding: clamp(24px, 3vw, 36px);
+  color: var(--an-ink);
+  background: var(--an-gold);
+  border: 1px solid rgba(78, 93, 72, 0.18);
+  border-radius: 18px;
+}
+
+.an-profile__about h2 {
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  color: var(--an-ink);
+  border-bottom: 1px solid rgba(56, 66, 52, 0.28);
+  font-family: var(--an-subtitle);
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.an-profile__about p {
+  margin: 0 0 20px;
+  font-family: var(--an-body);
+  font-size: clamp(18px, 1.9vw, 24px);
+  font-weight: 600;
+  line-height: 1.22;
+}
+
+.an-profile__about p:last-child {
+  margin-bottom: 0;
+}
+
+/* =========================================================
+   JANITOR'S NATIVE OPTIONS / FOLLOW / SHARE BUTTONS
+   These are kept functional and placed between custom links
+   and the floral divider.
+   ========================================================= */
+
+.profile-info-stack > div:last-child {
+  grid-area: native !important;
+  position: static !important;
+  z-index: 20 !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.profile-info-stack > div:last-child > div {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+.profile-info-stack > div:last-child .Btn,
+.profile-info-stack > div:last-child .pp-uc-follow-button,
+.profile-info-stack > div:last-child .pp-uc-options-menu {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  padding: 9px 14px !important;
+  color: var(--an-paper) !important;
+  background: var(--an-sage) !important;
+  border: 0 !important;
+  border-radius: 15px !important;
+  box-shadow: none !important;
+  font-family: var(--an-body) !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  letter-spacing: 0.05em !important;
+  text-transform: none !important;
+  transform: none !important;
+}
+
+.profile-info-stack > div:last-child .Btn::before {
+  background: transparent !important;
+  border-radius: inherit !important;
+}
+
+.profile-info-stack > div:last-child .pp-uc-options-menu {
+  color: var(--an-ink) !important;
+  background: color-mix(in srgb, var(--an-gold) 72%, var(--an-olive) 28%) !important;
+}
+
+.profile-info-stack > div:last-child .pp-uc-follow-button {
+  color: var(--an-paper) !important;
+  background: var(--an-sage) !important;
+}
+
+/* Janitor currently gives Share the generic .Btn class. */
+.profile-info-stack > div:last-child .Btn:not(.pp-uc-follow-button):not(.pp-uc-options-menu) {
+  color: var(--an-butter) !important;
+  background: var(--an-sage-dark) !important;
+}
+
+.profile-info-stack > div:last-child .Btn:hover,
+.profile-info-stack > div:last-child .Btn:focus-visible,
+.profile-info-stack > div:last-child .pp-uc-follow-button:hover,
+.profile-info-stack > div:last-child .pp-uc-follow-button:focus-visible,
+.profile-info-stack > div:last-child .pp-uc-options-menu:hover,
+.profile-info-stack > div:last-child .pp-uc-options-menu:focus-visible {
+  color: var(--an-paper) !important;
+  background: var(--an-red) !important;
+}
+
+/* =========================================================
+   MASTERPIECES HEADING + NATIVE GALLERY
+   ========================================================= */
+
+.profile-page-container-flex-box {
+  position: relative !important;
+  padding-top: 6px !important;
+  border-top: 1px solid color-mix(in srgb, var(--an-sage-dark) 58%, transparent 42%) !important;
+}
+
+#profile-tabs::before {
+  content: "·  ˖  ✣  ◈  MASTERPIECES  ◈  ✣  ˖  ·";
+  display: block;
+  width: 100%;
+  margin: 18px 0 24px;
+  color: var(--an-red);
+  font-family: var(--an-display);
+  font-size: clamp(42px, 5.2vw, 68px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-align: center;
+  white-space: normal;
+  pointer-events: none;
+}
+
+.pp-tabs-wrapper,
+.pp-tabs-button,
+.pp-tabs-indicator {
+  display: none !important;
+}
+
+/* The mockup does not show Janitor's search/filter toolbar. */
+.character-list-pagination-flex,
+.profile-filters-flex-outer {
+  display: none !important;
+}
+
+.pp-cc-list-container {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  justify-content: stretch !important;
+  align-items: stretch !important;
+  gap: 24px 28px !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+}
+
+.pp-cc-wrapper,
+.profile-character-card-wrapper {
+  position: relative !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.pp-cc-gradient-1,
+.pp-cc-gradient-2,
+.pp-cc-gradient-3 {
+  display: none !important;
+}
+
+.profile-character-card-stack {
+  position: relative !important;
+  display: block !important;
+  min-height: 286px !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  padding: 22px 20px 28px 43% !important;
+  color: var(--an-paper) !important;
+  background: var(--an-sage) !important;
+  border: 2px solid var(--an-line) !important;
+  border-radius: 18px !important;
+  box-shadow: none !important;
+}
+
+.pp-cc-wrapper:hover .profile-character-card-stack {
+  border-color: var(--an-red) !important;
+  box-shadow: 0 0 0 3px rgba(179, 47, 61, 0.11) !important;
+}
+
+/* Janitor supplies each character image automatically.
+   The frame is applied around it with CSS.
+   Frame canvas: 315 × 372.78
+   Visible character image area: approximately 272.19 × 322.11 */
+.pp-cc-avatar {
+  position: absolute !important;
+  top: 18px !important;
+  left: 18px !important;
+  width: 37% !important;
+  height: auto !important;
+  aspect-ratio: 315 / 372.78 !important;
+  box-sizing: border-box !important;
+  padding: 6.8% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  background-color: transparent !important;
+  background-image: var(--an-card-frame-image) !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 100% 100% !important;
+  border: 0 !important;
+  border-radius: 13px !important;
+  filter: none !important;
+}
+
+.pp-cc-name {
+  display: block !important;
+  margin: 0 56px 6px 0 !important;
+  padding: 0 !important;
+  color: var(--an-paper) !important;
+  background: transparent !important;
+  font-family: var(--an-subtitle) !important;
+  font-size: clamp(25px, 2.2vw, 34px) !important;
+  font-weight: 400 !important;
+  line-height: 0.95 !important;
+  letter-spacing: 0.055em !important;
+  text-transform: uppercase !important;
+  text-shadow: none !important;
+}
+
+.pp-cc-creator-name {
+  display: block !important;
+  margin: 0 0 7px !important;
+  color: var(--an-red) !important;
+  font-family: var(--an-display) !important;
+  font-size: 17px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  letter-spacing: 0.03em !important;
+  text-shadow: none !important;
+}
+
+.pp-cc-description {
+  display: -webkit-box !important;
+  margin: 0 0 10px !important;
+  overflow: hidden !important;
+  color: var(--an-paper) !important;
+  font-family: var(--an-body) !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  line-height: 1.08 !important;
+  text-shadow: none !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 5 !important;
+}
+
+.pp-cc-star-line,
+.pp-cc-star {
+  display: none !important;
+}
+
+.pp-tag-limitless,
+.pp-cc-tags-regular,
+.pp-cc-tags-custom {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 56px !important;
+  min-height: 27px !important;
+  margin: 3px 4px 0 0 !important;
+  padding: 4px 10px !important;
+  color: var(--an-sage-dark) !important;
+  background: var(--an-butter) !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  font-family: var(--an-body) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  text-shadow: none !important;
+}
+
+.pp-cc-tokens-count {
+  position: absolute !important;
+  right: 20px !important;
+  bottom: 12px !important;
+  color: var(--an-paper) !important;
+  font-family: var(--an-body) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  letter-spacing: 0.09em !important;
+  text-shadow: none !important;
+}
+
+/* Native chat count becomes the gold 100K-style badge. */
+.profile-character-card-stats-box {
+  display: block !important;
+  position: absolute !important;
+  top: 16px !important;
+  right: 0 !important;
+  bottom: auto !important;
+  left: auto !important;
+  z-index: 30 !important;
+  max-width: 76px !important;
+  transform: none !important;
+  overflow: visible !important;
+}
+
+.profile-character-card-stats-box > span,
+.pp-cc-ribbon {
+  display: block !important;
+  position: static !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+
+.pp-cc-ribbon-wrap {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 66px !important;
+  min-height: 34px !important;
+  margin: 0 !important;
+  padding: 6px 10px !important;
+  color: var(--an-sage-dark) !important;
+  background: var(--an-butter) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  overflow: visible !important;
+}
+
+.pp-cc-chats,
+.pp-cc-chats-count {
+  color: var(--an-sage-dark) !important;
+  font-family: var(--an-subtitle) !important;
+  font-size: 18px !important;
+  line-height: 1 !important;
+  letter-spacing: 0.04em !important;
+}
+
+/* =========================================================
+   PAGINATION
+   ========================================================= */
+
+.profile-pagination-flex-outer {
+  width: 100% !important;
+}
+
+.profile-pagination-prev-hstack {
+  justify-content: center !important;
+  width: 100% !important;
+  margin: 26px 0 0 !important;
+}
+
+.pp-pg-prev-button,
+.pp-pg-next-button,
+.pp-pg-page-button {
+  min-width: 38px !important;
+  min-height: 38px !important;
+  color: var(--an-sage-dark) !important;
+  background: var(--an-butter) !important;
+  border: 1px solid var(--an-olive) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  font-family: var(--an-body) !important;
+}
+
+.pp-pg-page-button-active {
+  color: var(--an-paper) !important;
+  background: var(--an-red) !important;
+  border-color: var(--an-red) !important;
+}
+
+/* =========================================================
+   TOP BAR + MENUS
+   Restrained so the profile design remains the focus.
+   ========================================================= */
+
+.pp-top-bar-outer,
+.pp-top-bar {
+  color: var(--an-ink) !important;
+  background: var(--an-paper) !important;
+  border-bottom: 1px solid rgba(78, 93, 72, 0.28) !important;
+  box-shadow: none !important;
+}
+
+.pp-top-bar-logo-name,
+.pp-top-bar-logo-sub-name {
+  color: var(--an-red) !important;
+  font-family: var(--an-subtitle) !important;
+  text-shadow: none !important;
+}
+
+.pp-top-bar-search-box,
+.pp-top-bar-search-input-group,
+.pp-top-bar-app-menu-list {
+  color: var(--an-ink) !important;
+  background: var(--an-paper-deep) !important;
+  border: 1px solid rgba(78, 93, 72, 0.35) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+
+.pp-top-bar-create-char,
+.pp-top-bar-app-menu,
+.pp-top-bar-notifications-button {
+  color: var(--an-paper) !important;
+  background: var(--an-sage-dark) !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  font-family: var(--an-subtitle) !important;
+}
+
+.pp-top-bar-app-menu-list-item {
+  color: var(--an-ink) !important;
+  background: var(--an-paper-deep) !important;
+}
+
+.pp-top-bar-app-menu-list-item:hover {
+  color: var(--an-paper) !important;
+  background: var(--an-sage-dark) !important;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.pp-footer {
+  color: var(--an-red) !important;
+  background: var(--an-paper) !important;
+  border-top: 0 !important;
+  font-family: var(--an-subtitle) !important;
+  letter-spacing: 0.06em !important;
+}
+
+.pp-footer a {
+  color: var(--an-red) !important;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 980px) {
+  :root {
+    --an-side-border-width: 54px;
+  }
+
+  .profile-page-flex {
+    width: calc(100% - (var(--an-side-border-width) * 2)) !important;
+    padding: 22px 24px 36px !important;
+  }
+
+  .profile-info-stack {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.82fr) !important;
+    column-gap: 20px !important;
+  }
+
+  .an-profile__username {
+    font-size: clamp(48px, 7vw, 68px);
+  }
+
+  .profile-character-card-stack {
+    min-height: 270px !important;
+    padding-left: 42% !important;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --an-side-border-width: 22px;
+  }
+
+  .profile-page-container::before,
+  .profile-page-container::after {
+    background-size: 22px auto;
+  }
+
+  .profile-page-flex {
+    width: calc(100% - 44px) !important;
+    padding: 16px 14px 28px !important;
+    gap: 20px !important;
+  }
+
+  .profile-info-stack {
+    grid-template-columns: 1fr !important;
+    grid-template-areas:
+      "banner"
+      "username"
+      "links"
+      "native"
+      "divider"
+      "about" !important;
+    gap: 14px !important;
+  }
+
+  .an-profile__banner {
+    border-width: 1px;
+  }
+
+  .an-profile__username {
+    margin-top: 8px;
+    font-size: clamp(44px, 12vw, 68px);
+    white-space: normal;
+  }
+
+  .an-profile__about {
+    padding: 24px;
+  }
+
+  #profile-tabs::before {
+    font-size: clamp(36px, 9.5vw, 56px);
+  }
+
+  .pp-cc-list-container {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+
+  .profile-character-card-stack {
+    min-height: 292px !important;
+    padding-left: 41% !important;
+  }
+}
+
+@media (max-width: 520px) {
+  :root {
+    --an-side-border-width: 0px;
+  }
+
+  .profile-page-container::before,
+  .profile-page-container::after {
+    display: none;
+  }
+
+  .profile-page-flex {
+    width: 100% !important;
+    padding: 12px 10px 24px !important;
+  }
+
+  .an-profile__links,
+  .profile-info-stack > div:last-child > div {
+    grid-template-columns: 1fr !important;
+    gap: 9px !important;
+  }
+
+  .an-profile__divider {
+    min-height: 84px;
+  }
+
+  .profile-character-card-stack {
+    min-height: 250px !important;
+    padding: 18px 14px 26px 45% !important;
+    border-radius: 14px !important;
+  }
+
+  .pp-cc-avatar {
+    top: 15px !important;
+    left: 14px !important;
+    width: 39% !important;
+  }
+
+  .pp-cc-name {
+    font-size: 25px !important;
+  }
+
+  .pp-cc-description {
+    font-size: 15px !important;
+    -webkit-line-clamp: 4 !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .an-profile__links a,
+  .profile-info-stack > div:last-child .Btn,
+  .profile-info-stack > div:last-child .pp-uc-follow-button,
+  .profile-info-stack > div:last-child .pp-uc-options-menu,
+  .profile-character-card-stack,
+  .pp-pg-page-button {
+    transition:
+      color 160ms ease,
+      background-color 160ms ease,
+      border-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+}
+</style>
